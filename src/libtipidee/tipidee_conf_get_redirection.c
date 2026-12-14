@@ -28,6 +28,11 @@ static int get_redir (tipidee_conf const *conf, size_t minl, char *key, size_t l
     r = tipidee_conf_get(conf, key, &data) ;
     key[0] = 'r' ;
   }
+  if (data.len == 1 && !*data.s)
+  {
+    rd->type = TIPIDEE_REDIR_NONE ;
+    return 1 ;
+  }
   if (data.len < 5) return (errno = EILSEQ, -1) ;
   rd->sub = path + (l - minl + 1) ;
   rd->type = *data.s++ ; data.len-- ;
