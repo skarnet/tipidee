@@ -432,7 +432,7 @@ int main (int argc, char const *const *argv, char const *const *envp)
     bodysa.len = 0 ;
 
     if (g.tarpit) millisleep(g.tarpit) ;
-    e = tipidee_rql_read_g(buffer_0, uribuf, URI_BUFSIZE, 0, &rql, &deadline) ;
+    e = tipidee_rql_read_g(buffer_0, uribuf, URI_BUFSIZE, &rql, &deadline) ;
     switch (e)
     {
       case -1 : log_and_exit(1) ;  /* bad client */

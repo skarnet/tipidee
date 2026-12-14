@@ -63,7 +63,7 @@ static inline int get_version (char const *in, tipidee_rql *rql)
   return !!uint0_scan(in, &rql->http_minor) ;
 }
 
-int tipidee_rql_read (buffer *b, char *buf, size_t max, size_t *w, tipidee_rql *rql, tain const *deadline, tain *stamp)
+int tipidee_rql_read (buffer *b, char *buf, size_t max, tipidee_rql *rql, tain const *deadline, tain *stamp)
 {
   size_t pos[3] = { 0 } ;
   ssize_t r = timed_getlnmax(b, buf, max, &pos[0], '\n', deadline, stamp) ;
@@ -77,9 +77,10 @@ int tipidee_rql_read (buffer *b, char *buf, size_t max, size_t *w, tipidee_rql *
   if (!get_version(buf + pos[2], rql)) return 400 ;
   if (rql->m != TIPIDEE_METHOD_OPTIONS || strcmp(buf + pos[1], "*"))
   {
-    size_t l = tipidee_uri_parse(buf, max, buf + pos[1], &rql->uri) ;
-    if (!l) return 400 ;
-    if (w) *w = l ;
+    size_t urilen = pos[2] - pos[1] ;
+    memmove(buf, buf + pos[1], urilen) ;
+    if (!tipidee_uri_parse(buf + urilen , max - urilen, buf, &rql->uri)) return 400 ;
+    rql->rawuri = buf ;
   }
   return 0 ;
 }
