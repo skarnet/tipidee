@@ -45,7 +45,7 @@ static void do_rproxy (tipidee_rql const *rql, int fd, char const *docroot, tipi
     if (timed_write_g(fd, body, bodylen, deadline) < bodylen) die500sys(rql, 111, docroot, "write to ", fn) ;
   }
   fd_shutdown(fd, 1) ;
-  if (ndelay_off(fd) == -1) die500sys(rql, 111, docroot, "set socket parameters for ", fn) ;
+  if (ndelay_off(fd) == -1 || ndelay_off(1) == -1) die500sys(rql, 111, docroot, "set socket parameters for ", fn) ;
   fd_cat(fd, 1) ;
   _exit(0) ;  /* expensive but the only way to avoid implementing a full proxy */
 }
