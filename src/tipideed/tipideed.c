@@ -258,10 +258,14 @@ static inline int serve (tipidee_rql *rql, char const *docroot, char *uribuf, ti
     size_t pos = docrootlen + pathlen - 1 ;
     for (;;)
     {
-      while (pos && fn[pos] != '/') pos-- ;
-      if (!pos) { respond_404(rql, docroot) ; return 0 ; }
+      while (pos >= docrootlen && fn[pos] != '/') pos-- ;
+      if (pos < docrootlen) goto r404 ;
       fn[pos] = 0 ;
-      if (stat(fn, &st) == 0) break ;
+      if (stat(fn, &st) == 0)
+      {
+        if (S_ISDIR(st.st_mode) && !g.flagdelegatetoindex) goto r404 ;
+        else break ;
+      }
       switch (errno)
       {
         case ENOTDIR :
@@ -283,7 +287,7 @@ static inline int serve (tipidee_rql *rql, char const *docroot, char *uribuf, ti
     switch (indexify(rql, docroot, fn, &st))
     {
       case 403 : respond_403(rql, docroot) ; return 0 ;
-      case 404 : respond_404(rql, docroot) ; return 0 ;
+      case 404 : goto r404 ;
       case 414 : respond_414(rql, docroot) ; return 0 ;
       case 308 : force_redirect(rql, fn) ; return 0 ;
       case 0 : break ;
@@ -336,6 +340,10 @@ static inline int serve (tipidee_rql *rql, char const *docroot, char *uribuf, ti
   }
 
   return respond_regular(rql, docroot, fn, &st, &ra) ;
+
+ r404:
+  respond_404(rql, docroot) ;
+  return 0 ;
 }
 
 int main (int argc, char const *const *argv, char const *const *envp)
@@ -387,6 +395,7 @@ int main (int argc, char const *const *argv, char const *const *envp)
   g.xiscgi = !!get_uint32("G:executable_means_cgi") ;
   g.flagnoxlate = !!get_uint32("G:XXX_no_translate") ;
   g.flagcgipassauth = !!get_uint32("G:cgi_pass_authorization") ;
+  g.flagdelegatetoindex = !!get_uint32("G:delegate_to_index") ;
   n = tipidee_conf_get_argv(&g.conf, "G:index-file", g.indexnames, 16, &g.indexlen) ;
   if (!n) strerr_dief3x(102, "bad", " config value for ", "G:index_file") ;
   g.indexn = n-1 ;

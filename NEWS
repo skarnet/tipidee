@@ -7,6 +7,7 @@ In 0.1.0.0
  - One of the bugfixes needs a compatibility break in libtipidee,
 hence the major version bump.
  - Addition of a (very) small Code of Conduct in CONTRIBUTING.
+ - New option: delegate_to_index
 
 
 In 0.0.8.0

@@ -27,6 +27,7 @@ static struct defaults_s const defaults[] =
   RECU32("G:executable_means_cgi", 0),
   RECU32("G:cgi_pass_authorization", 0),
   RECU32("G:XXX_no_translate", 0),
+  RECU32("G:delegate_to_index", 0),
   RECS("G:index-file", "index.html"),
 
   RECS("T:html", "text/html"),

@@ -118,6 +118,7 @@ static inline void parse_global (char const *s, size_t const *word, size_t n, md
     "XXX_no_translate",
     "cgi_pass_authorization",
     "cgi_timeout",
+    "delegate_to_index",
     "executable_means_cgi",
     "max_cgi_body_length",
     "max_request_body_length",
@@ -130,7 +131,7 @@ static inline void parse_global (char const *s, size_t const *word, size_t n, md
   if (n != 2)
     strerr_dief(1, "too ", n < 2 ? "few" : "many", " arguments to directive ", "global", " in file ", g.storage.s + md->filepos, " line ", md->linefmt) ;
   x = BSEARCH(char const *, s + word[0], globalkeys) ;
-  if (!x) strerr_dief6x(1, "unrecognized global setting ", s + word[0], " in file ", g.storage.s + md->filepos, " line ", md->linefmt) ;
+  if (!x) strerr_dief(1, "unrecognized global setting ", s + word[0], " in file ", g.storage.s + md->filepos, " line ", md->linefmt) ;
   if (!uint320_scan(s + word[1], &u))
     strerr_dief(1, "invalid (non-numeric) value for global setting ", s + word[0], " in file ", g.storage.s + md->filepos, " line ", md->linefmt) ;
   uint32_pack_big(pack, u) ;

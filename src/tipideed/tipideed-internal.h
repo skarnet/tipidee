@@ -42,8 +42,9 @@ struct global_s
   uint16_t cont : 2 ;
   uint16_t ssl : 1 ;
   uint16_t xiscgi : 1 ;
-  uint8_t flagnoxlate : 1 ;
-  uint8_t flagcgipassauth : 1 ;
+  uint16_t flagnoxlate : 1 ;
+  uint16_t flagcgipassauth : 1 ;
+  uint16_t flagdelegatetoindex : 1 ;
 } ;
 #define GLOBAL_ZERO \
 { \
@@ -70,7 +71,8 @@ struct global_s
   .ssl = 0, \
   .xiscgi = 0, \
   .flagnoxlate = 0, \
-  .flagcgipassauth = 0 \
+  .flagcgipassauth = 0, \
+  .flagdelegatetoindex = 0 \
 }
 
 extern struct global_s g ;

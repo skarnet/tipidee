@@ -326,6 +326,30 @@ regular <tt>AUTH_TYPE</tt>, tipideed passes the full value of the
 <tt>HTTP_AUTHORIZATION</tt> variable. </li>
 </ul>
 
+
+<div id="delegate_to_index">
+<h4> <tt>delegate_to_index</tt> </h4>
+</div>
+
+<p>
+ <code> global delegate_to_index <em>value</em> </code>
+</p>
+
+<ul>
+ <li> <em>value</em> is a non-negative integer. </li>
+ <li> If this value is nonzero and you have CGI programs declared
+as <tt>index-file</tt>, the index program is considered in charge
+of <em>any</em> query hitting the directory it serves as index for
+if no resource is found there. For instance, if <tt>/foobar</tt> does
+not exist, a request for <tt>/foobar</tt> is treated as
+<tt>/index.cgi/foobar</tt> and passed to the index program; for the
+client to get a 404, the index program needs to send it itself. </li>
+ <li> By default, or when <em>value</em> is zero, querying a nonexistent
+resource returns a 404 even if there's an index program in the same
+directory. </li>
+</ul>
+
+
 <div id="XXX_no_translate">
 <h4> <tt>XXX_no_translate</tt> </h4>
 </div>
